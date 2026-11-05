@@ -10,7 +10,7 @@ _schema_cache: dict | None = None
 _TYPE_MAP = {'str': str, 'dict': dict, 'int': int, 'float': float, 'bool': bool}
 
 # dict-valued schema fields that are optional (may be absent entirely)
-_OPTIONAL_DICT_KEYS = {'contributor'}
+_OPTIONAL_DICT_KEYS = {'contributor', 'response_contributor'}
 
 # dict-template list fields that must be non-empty
 _NON_EMPTY_LIST_KEYS = {'responses', 'scores'}

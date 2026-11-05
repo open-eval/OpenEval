@@ -12,7 +12,8 @@
             "benchmark_version": "[str | required] VERSION OF THE BENCHMARK OR DATASET",
             "paper_url": "[str | optional] URL TO THE BENCHMARK PAPER",
             "dataset_url": "[str | optional] URL TO THE BENCHMARK DATASET",
-            "benchmark_tags": "[list[str] | optional] TAGS OR KEYWORDS ASSOCIATED WITH THE BENCHMARK OR DATASET"
+            "benchmark_tags": "[list[str] | optional] TAGS OR KEYWORDS ASSOCIATED WITH THE BENCHMARK OR DATASET",
+            "benchmark_license": "[str | non-empty] LICENSE UNDER WHICH THE BENCHMARK IS DISTRIBUTED"
         }
     },
     "item_content": {
@@ -22,6 +23,11 @@
     "responses": [
         {
             "response_id": "[str | auto] UNIQUE IDENTIFIER FOR THE RESPONSE",
+            "response_contributor": {
+                "name": "[str | optional] NAME OF THE RESPONSE CONTRIBUTOR, WHEN DIFFERENT FROM THE ITEM CONTRIBUTOR",
+                "email": "[str | optional] EMAIL ADDRESS OF THE RESPONSE CONTRIBUTOR",
+                "affiliation": "[str | optional] AFFILIATION OF THE RESPONSE CONTRIBUTOR"
+            },
             "model": {
                 "name": "[str | non-empty] NAME OF THE RESPONDENT MODEL",
                 "size": "[str | optional] SIZE OF THE RESPONDENT MODEL",
@@ -70,5 +76,5 @@
             ]
         }
     ],
-    "schema_version": "[str | auto] OPENEVAL SCHEMA VERSION"
+    "schema_version": "[str | auto] OPENEVAL SCHEMA VERSION, CURRENTLY v0.2.0"
 }
