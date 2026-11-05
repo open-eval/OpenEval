@@ -1,51 +1,46 @@
 # OpenEval
 
-An open-source, **item-centered evaluation repository** toward **the open science of AI evaluation**.
-This GitHub repository is an official resource center for OpenEval, maintained by the [Human-Centered Eval](https://huggingface.co/human-centered-eval) project.
+A **community-driven, item-centered** data infrastructure toward **open science of AI evaluation**.
+This GitHub repository is an official resource center for OpenEval, maintained by the [Open Eval Commons](https://huggingface.co/Open-Eval-Commons) project.
 
-> [🌐 OpenEval Homepage](https://open-eval.github.io/)  |  [🤗 Hugging Face Dataset](https://huggingface.co/datasets/human-centered-eval/OpenEval)
+> [🌐 OpenEval Homepage](https://open-eval.com/)  |  [🤗 Hugging Face Dataset](https://huggingface.co/datasets/Open-Eval-Commons/OpenEval)
 
-## ❓ Why Item-Level Benchmark Data Matters for AI Evaluation Science
+## AI Evaluation Requires Standardized Item-Level Data Releases
 
-AI evaluation suffers from opacity and inconsistency, with results scattered across benchmarks and repositories in incompatible formats. To address this, we propose **OpenEval** — a large-scale, item-centered repository where every evaluation instance is captured in a self-contained schema while remaining connected to the broader experimental context.
-
-Our **position paper** is available in this repository: [Position: Science of AI Evaluation Requires Item-level Benchmark Data](position_paper.pdf). Feel free to take a look! If you find OpenEval useful, please cite us via:
+Our **position paper** has been accepted to the NeurIPS 2026 Position Paper Track! If you find our position, this repository, or OpenEval useful, please consider citing our paper:
 
 ```
-@misc{jiang2026positionscienceaievaluation,
-      title={Position: Science of AI Evaluation Requires Item-level Benchmark Data}, 
-      author={Han Jiang and Susu Zhang and Xiaoyuan Yi and Xing Xie and Ziang Xiao},
-      year={2026},
-      eprint={2604.03244},
-      archivePrefix={arXiv},
-      primaryClass={cs.AI},
-      url={https://arxiv.org/abs/2604.03244}, 
+@inproceedings{
+    jiang2026item,
+    title={{AI} Evaluation Should Require Standardized Item-Level Data Releases},
+    author={Han Jiang and Susu Zhang and Dongyao Zhu and Yuzhuo Bai and Sang T. Truong and Xiaoyuan Yi and Sanmi Koyejo and Xing Xie and Ziang Xiao},
+    booktitle={The Fortieth Annual Conference on Neural Information Processing Systems Position Paper Track},
+    year={2026},
+    url={https://openreview.net/forum?id=MTjR4BxEXy}
 }
 ```
 
 
-## 🔍 Want to Explore OpenEval?
+## About This Repository
 
-Thank you for your interest in OpenEval!
-
-1. **Browse the schema** — refer to [`item_schema.json`](item_schema.json) for the full structure, field requirements, and field descriptions. A comprehensive [Schema Reference](#-schema-reference-v010) of the OpenEval schema of the current version (v0.1.0) is provided below.
-2. **See our examples** — two example items are provided in [`item_examples.json`](item_examples.json). We are curating more items from different types of AI evaluations.
-3. **Access full data** — all data will be shared in our [Hugging Face Dataset](https://huggingface.co/datasets/human-centered-eval/OpenEval). We are still formatting the data, so please stay tuned and we appreciate your patience😊.
+1. **Browse the schema** — refer to [`item_schema.json`](item_schema.json) for the latest OpenEval schema (v0.2.0), including field requirements and descriptions. A comprehensive [Schema Reference](#-schema-reference-v010) (v0.1.0) is provided below.
+2. **See our examples** — two example items (v0.1.0) are provided in [`item_examples.json`](item_examples.json). 
+3. **Access full data** — all data are available in our [Hugging Face Dataset](https://huggingface.co/datasets/human-centered-eval/OpenEval). 
 
 
-## ⛽ Interested in Contributing to OpenEval?
+## Contributing to OpenEval
 
 Thank you for considering contributing your data to OpenEval!
 
-1. **Convert** your evaluation results into the OpenEval schema according to the schema ([`item_schema.json`](item_schema.json)) and examples ([`item_examples.json`](item_examples.json)) provided. You may also refer to the detailed [Schema Reference](#schema-reference) below for guidance.
-2. **Validate** your submission using [`openeval_validator.py`](openeval_validator.py). The `validate_entry` function takes a JSON-formatted data entry as input and outputs:
+1. **Convert** your evaluation results into the OpenEval schema according to [`item_schema.json`](item_schema.json). 
+2. **Validate** your submission using [`validator.py`](validator.py). The `validate_entry` function takes a JSON-formatted data entry as input and outputs:
    - Whether the entry passes validation
    - Which fields/keys need correction (if any)
    - The types of violations found
-3. **Submit** your JSON or JSONL files via a pull request to our [Hugging Face dataset](https://huggingface.co/datasets/human-centered-eval/OpenEval). On the dataset page, go to `Files and versions` → `+ Contribute` → `New pull request` → `On your machine`, name your PR branch, then click `Create PR branch` and push your submissions to that branch. We will notify you throughout the review process.
-4. **Integration** — once your submission passes review, we will integrate your data into the OpenEval Hugging Face dataset and send you a confirmation regarding your contribution.
+3. **Submit** your JSON or JSONL files via a pull request to our [Hugging Face dataset](https://huggingface.co/datasets/human-centered-eval/OpenEval). On the dataset page, go to `Files and versions` → `+ Contribute` → `New pull request` → `On your machine`, name your PR branch, then click `Create PR branch`. Push your submissions to the `submissions/` directory on that branch. We will notify you throughout the review process.
+4. **Integration** — once your submission passes review, we will integrate your data into our Hugging Face dataset and send you a confirmation regarding your contribution.
 
-> If you need any further guidance or assistance, please don't hesitate to [open an issue](../../issues) or [email us](mailto:hjiang66@jh.edu,ziang.xiao@jhu.edu). We are more than happy to help.
+> If you need any further guidance or assistance, please don't hesitate to [open an issue](../../issues) or [email us](mailto:hjiang66@jh.edu,ziang.xiao@jhu.edu). We are more than happy to help!
 
 
 ## 📋 Schema Reference (v0.1.0)
@@ -176,7 +171,3 @@ When data is pushed to the Hugging Face dataset, the schema undergoes three adap
 
 **3. Float conversion.** `scores[].value` is cast to `float64` regardless of its original type (`int`, `float`, or `bool`) to satisfy the Parquet column schema.
 
-
-## 🎉 Acknowledgements
-
-We sincerely thank Dongyao Zhu from NCSU and Yuzhuo Bai from THU for their significant contributions to data collection during the early stages of OpenEval. Special thanks to Sang Truong from Stanford for the constructive suggestions on the OpenEval schema.
