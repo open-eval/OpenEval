@@ -9,3 +9,4 @@ model_alias_merge*
 *.ipynb
 *.csv
 .DS_Store
+~$*

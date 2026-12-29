@@ -60,7 +60,7 @@
             },
             "response_content": {
                 "type": "[str | non-empty] TYPE OF THE RESPONSE, E.G., text, object, OR ATIF_v2.0_records",
-                "content":"[any | non-empty] CONTENT OF THE RESPONSE"
+                "content":"[any | required] CONTENT OF THE RESPONSE"
             },
             "scores": [
                 {
