@@ -1,8 +1,11 @@
-website
+raw
 collect_results.py
 test_data
 test_out
 internal_*
 slurm
-__pycache__
-model_params.json
+current_data.xlsx
+model_alias_merge*
+*.ipynb
+*.csv
+.DS_Store
