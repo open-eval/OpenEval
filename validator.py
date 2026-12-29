@@ -1,4 +1,4 @@
-"""Validate OpenEval v1 items against ``item_schema_v1.json``."""
+"""Validate OpenEval v1 items against ``item_schema.json``."""
 
 import json
 import os
@@ -7,7 +7,7 @@ from typing import Any
 
 
 _SCHEMA_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "item_schema_v1.json"
+    os.path.dirname(os.path.abspath(__file__)), "item_schema.json"
 )
 _EXAMPLES_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "item_examples.json"

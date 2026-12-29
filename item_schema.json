@@ -3,22 +3,22 @@
     "item_metadata": {
         "ingestion_time": "[str | auto] TIMESTAMP OF WHEN THE ITEM WAS INGESTED (ISO 8601 FORMAT)",
         "contributor": {
-            "name": "[str | optional] NAME OF THE CONTRIBUTOR",
-            "email": "[str | optional] EMAIL ADDRESS OF THE CONTRIBUTOR",
-            "affiliation": "[str | optional] AFFILIATION OF THE CONTRIBUTOR"
+            "name": "[str | non-empty] NAME OF THE CONTRIBUTOR",
+            "email": "[str | non-empty] EMAIL ADDRESS OF THE CONTRIBUTOR",
+            "affiliation": "[str | non-empty] AFFILIATION OF THE CONTRIBUTOR"
         },
         "source": {
-            "benchmark_name": "[str | non-empty] NAME OF THE BENCHMARK OR DATASET",
-            "benchmark_version": "[str | required] VERSION OF THE BENCHMARK OR DATASET",
-            "paper_url": "[str | optional] URL TO THE BENCHMARK PAPER",
-            "dataset_url": "[str | optional] URL TO THE BENCHMARK DATASET",
-            "benchmark_tags": "[list[str] | optional] TAGS OR KEYWORDS ASSOCIATED WITH THE BENCHMARK OR DATASET",
+            "benchmark_name": "[str | non-empty] NAME OF THE BENCHMARK",
+            "benchmark_version": "[str | required] VERSION OF THE BENCHMARK, USE AN EMPTY STRING IF NO VERSION IS SPECIFIED",
+            "paper_url": "[str | required] URL TO THE BENCHMARK PAPER",
+            "dataset_url": "[str | required] URL TO THE BENCHMARK DATASET",
+            "benchmark_tags": "[list[str] | non-empty] TAGS OR KEYWORDS ASSOCIATED WITH THE BENCHMARK",
             "benchmark_license": "[str | non-empty] LICENSE UNDER WHICH THE BENCHMARK IS DISTRIBUTED"
         }
     },
     "item_content": {
-        "input": "[list[str,dict] | non-empty] CONTENT OF THE ITEM, SUCH AS A QUESTION, A DIALOGUE, OR MULTIPLE CHOICE OPTIONS",
-        "references": "[list[str,dict] | required] REFERENCES FOR THE EVALUATION METRIC"
+        "input": "[dict | non-empty] CONTENT OF THE ITEM, SUCH AS A QUESTION, A DIALOGUE, OR MULTIPLE CHOICE OPTIONS",
+        "references": "[dict | required] REFERENCES FOR THE EVALUATION METRIC, USE AN EMPTY DICT IF NO REFERENCES ARE AVAILABLE"
     },
     "responses": [
         {
@@ -30,12 +30,12 @@
             },
             "model": {
                 "name": "[str | non-empty] NAME OF THE RESPONDENT MODEL",
-                "size": "[str | optional] SIZE OF THE RESPONDENT MODEL",
+                "size": "[str | required] SIZE OF THE RESPONDENT MODEL",
                 "model_adaptation": {
-                    "system_instruction": "[str | required] SYSTEM INSTRUCTION OR PROMPT USED TO ADAPT THE ITEM FOR THIS RESPONSE",
+                    "system_instruction": "[str | required] SYSTEM INSTRUCTION OR PREFIX PROVIDED TO THE MODEL FOR THIS RESPONSE",
                     "generation_parameters": {
                         "temperature": "[float | required] TEMPERATURE USED FOR GENERATION",
-                        "do_sample": "[bool | required] WHETHER OR NOT TO USE SAMPLING, FALSE MEANS GREEDY DECODING",
+                        "do_sample": "[bool | required] WHETHER OR NOT TO USE SAMPLING",
                         "top_k": "[int | required] TOP-K VALUE USED FOR GENERATION",
                         "top_p": "[float | required] TOP-P VALUE USED FOR GENERATION",
                         "max_tokens": "[int | required] MAXIMUM NUMBER OF TOKENS GENERATED"
@@ -50,7 +50,7 @@
             },
             "item_adaptation": {
                 "request_input": "[list[str,dict] | non-empty] ACTUAL INPUT PROVIDED TO THE MODEL FOR THIS RESPONSE, SUCH AS THE ADAPTED QUESTION OR DIALOGUE",
-                "demonstrations": "[list[str] | optional] DEMONSTRATIONS OR EXAMPLES PROVIDED TO THE MODEL FOR THIS RESPONSE",
+                "demonstrations": "[list[str] | required] DEMONSTRATIONS OR EXAMPLES PROVIDED TO THE MODEL FOR THIS RESPONSE",
                 "external_resources": [
                     {
                         "type":"[str | required] TYPE OF THE EXTERNAL RESOURCE",
@@ -58,7 +58,10 @@
                     }
                 ]
             },
-            "response_content": "[list[str,dict] | non-empty] CONTENT OF THE RESPONSE, SUCH AS THE MODEL'S ANSWER OR OUTPUT",
+            "response_content": {
+                "type": "[str | non-empty] TYPE OF THE RESPONSE, E.G., text, object, OR ATIF_v2.0_records",
+                "content":"[any | required] CONTENT OF THE RESPONSE"
+            },
             "scores": [
                 {
                     "metric": {
@@ -76,5 +79,5 @@
             ]
         }
     ],
-    "schema_version": "[str | auto] OPENEVAL SCHEMA VERSION, CURRENTLY v0.2.0"
+    "schema_version": "[str | auto] OPENEVAL SCHEMA VERSION, CURRENTLY v1.0.0"
 }

@@ -4,7 +4,7 @@ import os
 from typing import Any
 import re
 
-_SCHEMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "item_schema.json")
+_SCHEMA_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "item_schema_v0.json")
 _schema_cache: dict | None = None
 
 _TYPE_MAP = {'str': str, 'dict': dict, 'int': int, 'float': float, 'bool': bool}
