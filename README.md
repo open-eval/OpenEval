@@ -33,7 +33,11 @@ Our **position paper** has been accepted to the NeurIPS 2026 Position Paper Trac
 Thank you for considering contributing your data to OpenEval!
 
 1. **Convert** your evaluation results into the OpenEval schema according to [`item_schema.json`](item_schema.json). 
-2. **Validate** your submission using [`validator.py`](validator.py). The `validate_entry` function takes a JSON-formatted data entry as input and outputs:
+2. **Validate** your submission using [`validator.py`](validator.py) from the command line or via `validate_entry(entry)` in Python:
+   ```bash
+   python validator.py path/to/your_submission.jsonl
+   ```
+   Multiple `.json` / `.jsonl` files may be passed (defaults to `item_examples.json`); the CLI exits with `0` when all items pass and `1` when violations or parse errors are found. For programmatic use, `validate_entry` takes a JSON-formatted data entry as input and outputs:
    - Whether the entry passes validation
    - Which fields/keys need correction (if any)
    - The types of violations found
