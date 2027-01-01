@@ -10,3 +10,4 @@ model_alias_merge*
 *.csv
 .DS_Store
 ~$*
+__pycache__

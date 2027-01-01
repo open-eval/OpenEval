@@ -48,6 +48,19 @@ def _parse_constraints(schema_str: str) -> list[str]:
     return [dtype, presence]
 
 
+def _parse_allowed_values(schema_str: str) -> list[str] | None:
+    """Read an optional ``MUST BE ONE OF: ...`` constraint from a description."""
+    match = re.search(r"MUST BE ONE OF:\s*(.+)$", schema_str, re.IGNORECASE)
+    if not match:
+        return None
+    values = []
+    for value in match.group(1).split(","):
+        value = re.sub(r"^\s*OR\s+", "", value.strip(), flags=re.IGNORECASE)
+        if value:
+            values.append(value)
+    return values
+
+
 def _type_ok(value: Any, dtype: str) -> bool:
     """Return whether *value* matches one of the types in *dtype*."""
     if dtype == "any":
@@ -126,6 +139,11 @@ def _validate(
 
             if not _type_ok(value, dtype):
                 violations.append(_violation(field_path, schema_value, TypeError))
+                continue
+
+            allowed_values = _parse_allowed_values(schema_value)
+            if allowed_values is not None and value not in allowed_values:
+                violations.append(_violation(field_path, schema_value, ValueError))
                 continue
 
             if dtype.startswith("list["):
